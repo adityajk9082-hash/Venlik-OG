@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Involves_Powered_Trucks_Hot_Work_Heigh__c</fullName>
+    <inlineHelpText>Does the work your company performs involve any of the following: the use of powered industrial trucks, hot work permits, work at heights, confined space entry, or work on electrical circuits greater than 50 volts?</inlineHelpText>
+    <label>Involves High-Risk Activities</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Yes_No</valueSetName>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,70 @@
+<template>
+  <header
+    slot="header"
+    class="flex flex-wrap items-center justify-between bg-gray-200 p-2"
+  >
+    <div class="w-full">
+      <div class="flex items-center justify-between">
+        <!-- Vendors Heading -->
+        <div class="w-3/12">
+          <h1 class="text-lg font-medium p-4">Vendors</h1>
+        </div>
+
+        <!-- Empty Space (You can customize this or add content) -->
+        <div class="w-5/12"></div>
+
+        <!-- Toggle Switch -->
+        <!-- <div class=" flex items-center p-4">
+                        <label class="flex items-center space-x-4">
+                            <span class="text-gray-700 p-2">Supplier</span>
+                            <input type="checkbox"  class="sr-only toggle-checkbox" />
+                            <span class="toggle-slider flex items-center justify-center w-12 h-6 bg-white rounded-full mx-2 ">
+                                <span class="toggle-dot w-5 h-5 bg-gray-300 rounded-full transition-transform transform"></span>
+                            </span>
+                            <span class="text-gray-700 ">Buyer</span>
+                        </label>
+                    </div> -->
+        <div class="flex items-center space-x-4 p-4">
+          <!-- Supplier Label -->
+          <span class="text-gray-900 font-medium mx-4">Supplier</span>
+
+          <!-- Toggle Switch -->
+          <lightning-input
+            class="my-2"
+            data-id="toggle1"
+            type="toggle"
+            onchange={changeToggle}
+            message-toggle-active=""
+            message-toggle-inactive=""
+            variant="label-hidden"
+          >
+          </lightning-input>
+
+          <!-- Buyer Label -->
+          <span class="text-gray-900 font-medium mx-4">Buyer</span>
+        </div>
+        <!-- Notification Button -->
+        <div class="">
+          <lightning-icon
+            icon-name="utility:notification"
+            alternative-text="notification"
+            size="small"
+            class="ml-2"
+            title="notification"
+          >
+          </lightning-icon>
+        </div>
+
+        <!-- User Icon -->
+        <div class="w-1/12">
+          <lightning-icon
+            icon-name="action:user"
+            alternative-text="User Icon"
+            size="small"
+            class="ml-2"
+          ></lightning-icon>
+        </div>
+      </div>
+    </div>
+  </header>
+</template>

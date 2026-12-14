@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venlink_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Venlink Product</label>
+    <lookupFilter>
+        <active>false</active>
+        <filterItems>
+            <field>Venlink_Product__c.Is_Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Venlink_Product__c</referenceTo>
+    <relationshipLabel>Vendors</relationshipLabel>
+    <relationshipName>Vendor_Products</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

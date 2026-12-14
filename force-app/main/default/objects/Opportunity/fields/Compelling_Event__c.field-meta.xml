@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compelling_Event__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Fiscal year starts Jan 1 and execs have MBOs to either materialize GA reduction OR have solution approved and planned to achieve 5% reduction goals.</inlineHelpText>
+    <label>Compelling Event</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

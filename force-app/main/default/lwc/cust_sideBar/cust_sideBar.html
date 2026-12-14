@@ -1,0 +1,386 @@
+<!--
+  @description       : Sidebar component for buyer navigation
+  @group             : 
+  @last modified on  : 02-03-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+  <div class="sticky top-0 overflow-auto h-screen border-r">
+    <div class="border-b">
+      <!-- Image section -->
+      <div class="pt-6 pb-6">
+        <img
+          class="cursor-pointer"
+          src={image}
+          alt="Venlink Logo"
+          onclick={handleHomePage}
+        />
+      </div>
+      <!-- Scrollable section for content -->
+
+      <div class="overflow-y-auto">
+        <!-- TODO review release 2 -->
+        <!-- <div class="px-4 py-4">
+                    <div class="relative">
+                        <input type="search" id="default-search"
+                            class="block w-full p-2 pr-10 text-sm text-gray-900 rounded-lg border border-gray-300"
+                            placeholder="Search a vendor..." required oninput={handleSearch} />
+                        <button class="absolute inset-y-0 right-0 flex items-center text-gray-500 px-3">
+                            <svg class="w-4 h-4 text-gray-500 dark:text-white" aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                    d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div> -->
+        <!-- Navigation section for various options -->
+        <div class="p-2 grid gap-2">
+          <!-- Dashboard tab -->
+          <!-- <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="Dashboard"
+            data-url="/analytics/s/dashboard"
+            onclick={handleClickDashboard}
+            title="Dashboard"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"
+              />
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">Dashboard</p>
+          </div> -->
+
+          <!-- Dashboard-1 Tab -->
+          <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="Dashboard"
+            data-url="/customer/dashboard"
+            onclick={handleClickDashboard1}
+            title="Dashboard"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"
+              />
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">Dashboard</p>
+          </div>
+          <!-- Vendors tab -->
+          <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="Vendors"
+            data-url="/customer/account/Account/Default"
+            onclick={handleClickAccount}
+            title="Vendors"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">Vendors</p>
+          </div>
+          <!-- Agreements tab -->
+          <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="Agreements"
+            data-url="/customer/contract/Contract/Default"
+            onclick={handleClickAgreement}
+            title="Agreements"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 3v4a1 1 0 0 1-1 1H5m4 8h6m-6-4h6m4-8v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">Agreements</p>
+          </div>
+          <!-- Insurance tab -->
+          <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="Insurance"
+            data-url="/customer/insurance/Insurance__c/Default"
+            onclick={handleClickInsurance}
+            title="Insurance"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M18 9V4a1 1 0 0 0-1-1H8.914a1 1 0 0 0-.707.293L4.293 7.207A1 1 0 0 0 4 7.914V20a1 1 0 0 0 1 1h6M9 3v4a1 1 0 0 1-1 1H4m11 13a11.426 11.426 0 0 1-3.637-3.99A11.139 11.139 0 0 1 10 11.833L15 10l5 1.833a11.137 11.137 0 0 1-1.363 5.176A11.425 11.425 0 0 1 15.001 21Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">Insurance</p>
+          </div>
+          <!-- Action Items tab -->
+          <div
+            if:true={showActionItems}
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="ActionItems"
+            data-url="/customer/task/Task/Default"
+            onclick={handleClickActionItems}
+            title="Action Items"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-6 7 2 2 4-4m-5-9v4h4V3h-4Z"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">
+              Action Items
+            </p>
+          </div>
+          <!-- Issues tab -->
+          <!-- <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                    <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                        data-name="Dashboard" data-url="/analytics/s/dashboard" onclick={handleClickDashboard} title="Dashboard">
+                    <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                        data-name="Vendors" data-url="/customer/account/Account/Default" onclick={handleClickAccount} title="Vendors">
+                    <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                        data-name="Agreements" data-url="/customer/contract/Contract/Default" onclick={handleClickAgreement} title="Agreements">
+                    <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                        data-name="Insurance" data-url="/customer/insurance/Insurance__c/Default" onclick={handleClickInsurance} title="Insurance">
+                    <div if:true={showActionItems} class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+                        data-name="ActionItems" data-url="/customer/task/Task/Default" onclick={handleClickActionItems} title="Action Items">
+                        data-name="Issues" data-url="/customer/case/Case/Default" onclick={handleClickIssue}>
+                        <svg class="w-5 h-5 dark:text-white group-hover:text-white" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 10.5h.01m-4.01 0h.01M8 10.5h.01M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6.6a1 1 0 0 0-.69.275l-2.866 2.723A.5.5 0 0 1 8 18.635V17a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+                        </svg>
+                        <p class="text-sm font-normal group-hover:text-white">Issues</p>
+                    </div> -->
+          <!-- Request History tab -->
+          <div
+            class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+            data-name="RequestHistory"
+            data-url="/customer/vendor-request/Vendor_Request__c/Default"
+            onclick={handleClickRequest}
+            title="Request History"
+          >
+            <svg
+              class="w-5 h-5 dark:text-white group-hover:text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 12V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-4m5-13v4a1 1 0 0 1-1 1H5m0 6h9m0 0-2-2m2 2-2 2"
+              />
+            </svg>
+            <p class="text-sm font-normal group-hover:text-white">
+              Request History
+            </p>
+          </div>
+          <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+              data-name="Issues" data-url="/customer/issue/Issue__c/default" onclick={handleClickIssue} title="Issues">
+              <svg class="w-5 h-5 dark:text-white group-hover:text-white" aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M16 10.5h.01m-4.01 0h.01M8 10.5h.01M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6.6a1 1 0 0 0-.69.275l-2.866 2.723A.5.5 0 0 1 8 18.635V17a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+              </svg>
+              <p class="text-sm font-normal group-hover:text-white">Issues</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class=" p-2">
+      <!-- Navigation section 2 for various options -->
+      <template if:true={showUserTab}>
+        <div
+          class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+          data-name="Users"
+          data-url="/customer/user/User/Default"
+          onclick={handleClickUsers}
+          title="Users"
+        >
+          <svg
+            class="w-5 h-5 dark:text-white group-hover:text-white"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+            />
+          </svg>
+          <p class="text-sm font-normal group-hover:text-white">Users</p>
+        </div>
+      </template>
+
+ <!-- Products & Services tab for User -->
+        <div
+          class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+          data-name="Products & Services"
+          data-url="/customer/product/Product/Default"
+          onclick={handleClickProducts}
+          title="Products & Services"
+        >
+          <svg class="w-5 h-5 dark:text-white group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12c.263 0 .524-.06.767-.175a2 2 0 0 0 .65-.491c.186-.21.333-.46.433-.734.1-.274.15-.568.15-.864a2.4 2.4 0 0 0 .586 1.591c.375.422.884.659 1.414.659.53 0 1.04-.237 1.414-.659A2.4 2.4 0 0 0 12 9.736a2.4 2.4 0 0 0 .586 1.591c.375.422.884.659 1.414.659.53 0 1.04-.237 1.414-.659A2.4 2.4 0 0 0 16 9.736c0 .295.052.588.152.861s.248.521.434.73a2 2 0 0 0 .649.488 1.809 1.809 0 0 0 1.53 0 2.03 2.03 0 0 0 .65-.488c.185-.209.332-.457.433-.73.1-.273.152-.566.152-.861 0-.974-1.108-3.85-1.618-5.121A.983.983 0 0 0 17.466 4H6.456a.986.986 0 0 0-.93.645C5.045 5.962 4 8.905 4 9.736c.023.59.241 1.148.611 1.567.37.418.865.667 1.389.697Zm0 0c.328 0 .651-.091.94-.266A2.1 2.1 0 0 0 7.66 11h.681a2.1 2.1 0 0 0 .718.734c.29.175.613.266.942.266.328 0 .651-.091.94-.266.29-.174.537-.427.719-.734h.681a2.1 2.1 0 0 0 .719.734c.289.175.612.266.94.266.329 0 .652-.091.942-.266.29-.174.536-.427.718-.734h.681c.183.307.43.56.719.734.29.174.613.266.941.266a1.819 1.819 0 0 0 1.06-.351M6 12a1.766 1.766 0 0 1-1.163-.476M5 12v7a1 1 0 0 0 1 1h2v-5h3v5h7a1 1 0 0 0 1-1v-7m-5 3v2h2v-2h-2Z" />
+          </svg>
+          <p class="text-sm font-normal group-hover:text-white">Products & Services</p>
+        </div>
+        <!-- Locations tab for User -->
+        <div
+          class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white focusable"
+          data-name="Locations"
+          data-url="/customer/location/Location/Default"
+          onclick={handleClickLocations}
+          title="Locations"
+        >
+          <svg class="w-5 h-5 dark:text-white group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.8 13.938h-.011a7 7 0 1 0-11.464.144h-.016l.14.171c.1.127.2.251.3.371L12 21l5.13-6.248c.194-.209.374-.429.54-.659l.13-.155Z" />
+          </svg>
+          <p class="text-sm font-normal group-hover:text-white">Locations</p>
+        </div>
+
+       
+        <!-- <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white">
+                    <svg class="w-5 h-5  dark:text-white group-hover:text-white" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 12c.263 0 .524-.06.767-.175a2 2 0 0 0 .65-.491c.186-.21.333-.46.433-.734.1-.274.15-.568.15-.864a2.4 2.4 0 0 0 .586 1.591c.375.422.884.659 1.414.659.53 0 1.04-.237 1.414-.659A2.4 2.4 0 0 0 12 9.736a2.4 2.4 0 0 0 .586 1.591c.375.422.884.659 1.414.659.53 0 1.04-.237 1.414-.659A2.4 2.4 0 0 0 16 9.736c0 .295.052.588.152.861s.248.521.434.73a2 2 0 0 0 .649.488 1.809 1.809 0 0 0 1.53 0 2.03 2.03 0 0 0 .65-.488c.185-.209.332-.457.433-.73.1-.273.152-.566.152-.861 0-.974-1.108-3.85-1.618-5.121A.983.983 0 0 0 17.466 4H6.456a.986.986 0 0 0-.93.645C5.045 5.962 4 8.905 4 9.736c.023.59.241 1.148.611 1.567.37.418.865.667 1.389.697Zm0 0c.328 0 .651-.091.94-.266A2.1 2.1 0 0 0 7.66 11h.681a2.1 2.1 0 0 0 .718.734c.29.175.613.266.942.266.328 0 .651-.091.94-.266.29-.174.537-.427.719-.734h.681a2.1 2.1 0 0 0 .719.734c.289.175.612.266.94.266.329 0 .652-.091.942-.266.29-.174.536-.427.718-.734h.681c.183.307.43.56.719.734.29.174.613.266.941.266a1.819 1.819 0 0 0 1.06-.351M6 12a1.766 1.766 0 0 1-1.163-.476M5 12v7a1 1 0 0 0 1 1h2v-5h3v5h7a1 1 0 0 0 1-1v-7m-5 3v2h2v-2h-2Z" />
+                    </svg>
+                    <p class="text-sm font-normal group-hover:text-white">Products & Services</p>
+                </div>
+                <div class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white">
+                    <svg class="w-5 h-5  dark:text-white group-hover:text-white" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17.8 13.938h-.011a7 7 0 1 0-11.464.144h-.016l.14.171c.1.127.2.251.3.371L12 21l5.13-6.248c.194-.209.374-.429.54-.659l.13-.155Z" />
+                    </svg>
+                    <p class="text-sm font-normal group-hover:text-white">Locations</p>
+                </div>-->
+        <div
+          class="flex p-3 gap-2 hover:bg-teal-500 rounded-lg hover:text-white group cursor-pointer focus:bg-teal-500 focus:text-white"
+          data-name="RequestHistory"
+          data-url="/customer/support"
+          onclick={handleSupportPage}
+          title="Support"
+        >
+          <svg
+            class="w-5 h-5 dark:text-white group-hover:text-white"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M14.079 6.839a3 3 0 0 0-4.255.1M13 20h1.083A3.916 3.916 0 0 0 18 16.083V9A6 6 0 1 0 6 9v7m7 4v-1a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1Zm-7-4v-6H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1Zm12-6h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6Z"
+            />
+          </svg>
+
+          <p class="text-sm font-normal group-hover:text-white">Support</p>
+        </div>
+      
+    </div>
+  </div>
+</template>

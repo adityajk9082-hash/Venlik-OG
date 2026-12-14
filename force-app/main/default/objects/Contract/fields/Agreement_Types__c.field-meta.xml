@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agreement_Types__c</fullName>
+    <label>Agreement Types</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Master Service Agreement</fullName>
+                <default>false</default>
+                <label>Master Service Agreement</label>
+            </value>
+            <value>
+                <fullName>Terms &amp; Conditions (T&amp;C)</fullName>
+                <default>false</default>
+                <label>Terms &amp; Conditions (T&amp;C)</label>
+            </value>
+            <value>
+                <fullName>Subscription Agreement</fullName>
+                <default>false</default>
+                <label>Subscription Agreement</label>
+            </value>
+            <value>
+                <fullName>Additional Agreement</fullName>
+                <default>false</default>
+                <label>Additional Agreement</label>
+            </value>
+            <value>
+                <fullName>Engineering Agreement</fullName>
+                <default>false</default>
+                <label>Engineering Agreement</label>
+            </value>
+            <value>
+                <fullName>Independent Contractor Agreement (ICA)</fullName>
+                <default>false</default>
+                <label>Independent Contractor Agreement (ICA)</label>
+            </value>
+            <value>
+                <fullName>Dispute Resolution</fullName>
+                <default>false</default>
+                <label>Dispute Resolution</label>
+            </value>
+            <value>
+                <fullName>Non Disclosure Agreement</fullName>
+                <default>false</default>
+                <label>Non Disclosure Agreement</label>
+            </value>
+            <value>
+                <fullName>Confidentiality Agreement</fullName>
+                <default>false</default>
+                <label>Confidentiality Agreement</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>IVAF</fullName>
+                <default>false</default>
+                <label>IVAF</label>
+            </value>
+            <value>
+                <fullName>PO</fullName>
+                <default>false</default>
+                <label>PO</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

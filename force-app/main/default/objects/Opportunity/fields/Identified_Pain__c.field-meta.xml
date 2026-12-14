@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Identified_Pain__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Paper tracking of approved vendors is leading to delays and conerns at corporate about unauthorized vendors accessing operational sites. No one on staff specifically dedicated to managing and communicating w/ field operations.</inlineHelpText>
+    <label>Identifed Pain</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

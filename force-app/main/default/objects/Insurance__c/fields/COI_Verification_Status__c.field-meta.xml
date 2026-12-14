@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COI_Verification_Status__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Created new field for verification status as per t-106</description>
+    <label>COI Verification Status</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Problem</fullName>
+                <default>false</default>
+                <label>Problem</label>
+            </value>
+            <value>
+                <fullName>Feature Request</fullName>
+                <default>false</default>
+                <label>Feature Request</label>
+            </value>
+            <value>
+                <fullName>Question</fullName>
+                <default>false</default>
+                <label>Question</label>
+            </value>
+            <value>
+                <fullName>Vendor Onboarding</fullName>
+                <default>false</default>
+                <label>Vendor Onboarding</label>
+            </value>
+            <value>
+                <fullName>Vendor Reactivation</fullName>
+                <default>false</default>
+                <label>Vendor Reactivation</label>
+            </value>
+            <value>
+                <fullName>Vendor Compliance</fullName>
+                <default>false</default>
+                <label>Vendor Compliance</label>
+            </value>
+            <value>
+                <fullName>Customer Support</fullName>
+                <default>false</default>
+                <label>Customer Support</label>
+            </value>
+            <value>
+                <fullName>Vendor Support</fullName>
+                <default>false</default>
+                <label>Vendor Support</label>
+            </value>
+            <value>
+                <fullName>Vendor Account Management</fullName>
+                <default>false</default>
+                <label>Vendor Account Management</label>
+            </value>
+            <value>
+                <fullName>Technical Support</fullName>
+                <default>false</default>
+                <label>Technical Support</label>
+            </value>
+            <value>
+                <fullName>Sales Inquiries</fullName>
+                <default>false</default>
+                <label>Sales Inquiries</label>
+            </value>
+            <value>
+                <fullName>Vendor Onboarding Assessments</fullName>
+                <default>false</default>
+                <label>Vendor Onboarding Assessments</label>
+            </value>
+            <value>
+                <fullName>Missing Contact Information</fullName>
+                <default>false</default>
+                <label>Missing Contact Information</label>
+            </value>
+            <value>
+                <fullName>Missing Onboarding Documents</fullName>
+                <default>false</default>
+                <label>Missing Onboarding Documents</label>
+            </value>
+            <value>
+                <fullName>Health and Safety</fullName>
+                <default>false</default>
+                <label>Health and Safety</label>
+            </value>
+            <value>
+                <fullName>Due Diligence</fullName>
+                <default>false</default>
+                <label>Due Diligence</label>
+            </value>
+            <value>
+                <fullName>Cyber Security &amp; Data Protection</fullName>
+                <default>false</default>
+                <label>Cyber Security &amp; Data Protection</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>Agreement</fullName>
+                <default>false</default>
+                <label>Agreement</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

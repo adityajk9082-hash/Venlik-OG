@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Cust_Vendor_Request_Form_Upload_Contract_Document</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust Vendor Request Form Upload Contract Document</shortDescription>
+        <value>Please upload agreement document</value>
+    </labels>
+    <labels>
+        <fullName>Sign_In_Email_Password_Validation_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>If email and password wrong, then show this message.</shortDescription>
+        <value>Your login attempt has failed. Make sure the email and password are correct.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Request_Form_Upload_Onboarding_Document</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust Vendor Request Form Upload Onboarding Document</shortDescription>
+        <value>Please upload onboarding document</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Request_Form_Affiliate_Or_Related_Employees</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust Vendor Request Form list affiliate or related employees</shortDescription>
+        <value>Please provide information about affiliated or related employees.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Name_Cannot_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor name cannot be empty.</shortDescription>
+        <value>Vendor name cannot be empty.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Save_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update the vendor information</shortDescription>
+        <value>Vendor information updated successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Aggreement_Submit_Successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor Agreement Submitted Successfully</shortDescription>
+        <value>Vendor Agreement Submitted Successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Insurance_Agents_Added_Successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agents are added successfully</shortDescription>
+        <value>Agents are added successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Insurance_Vendor_Enrolled_Successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor enrolled successfully</shortDescription>
+        <value>Vendor enrolled successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Vendor_Approved_Successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor Approved Successfully Message.</shortDescription>
+        <value>Vendor is Approved Successfully!!</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Request_Approved_Successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor Request Approved</shortDescription>
+        <value>Vendor request approved successfully</value>
+    </labels>
+    <labels>
+        <fullName>Venlink_Delete_Confirmation_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Venlink_Delete_Confirmation_Message</shortDescription>
+        <value>Are you sure you want to delete?</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Request_Form_Upload_File_Size</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust Vendor Request Form Upload File size</shortDescription>
+        <value>File is too large.Maximum allowed size is 10 MB.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Request_Submission_Success_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor Request Submit Message.</shortDescription>
+        <value>Vendor Request submitted successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Forgot_Password_Username_Not_Found</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Username not found on forgot password page.</shortDescription>
+        <value>Email not found.</value>
+    </labels>
+    <labels>
+        <fullName>Sign_In_Term_Not_Accepted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Terms not accepted.</shortDescription>
+        <value>Email not found.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Assessment_Required_Fields_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please fill all the required fields.</shortDescription>
+        <value>Please fill all the required fields.</value>
+    </labels>
+    <labels>
+        <fullName>AllowedFileFormats</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Supported file formats and size info</shortDescription>
+        <value>PDF, PNG, JPG up to 20MB</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Assessment_Select_Record_Type_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please select a assessment type.</shortDescription>
+        <value>Please select a assessment type.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Assessment_Successfully_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Assessment saved successfully.</shortDescription>
+        <value>Assessment saved successfully.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_Assessment_Updated_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Assessment updated successfully message.</shortDescription>
+        <value>Assessment updated successfully.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Phone_Number_Validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Phone number must contain only digits.</shortDescription>
+        <value>Phone number must contain only digits.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Routing_Number_Validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Routing number must contain exactly 9 digits.</shortDescription>
+        <value>Routing number must contain exactly 9 digits.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Bank_Account_Number_Validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bank account number must contain only digits.</shortDescription>
+        <value>Bank account number must contain only digits.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Payment_Term_Validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payment term must contain only digits.</shortDescription>
+        <value>Payment term must contain only digits.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Agreement_Page_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust_Agreement_Page_Title</shortDescription>
+        <value>Agreement List</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Insurance_Page_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust_Insurance_Page_Title</shortDescription>
+        <value>Insurance List</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Page_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust_Vendor_Page_Title</shortDescription>
+        <value>Vendor List</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Detail_About_Vendor_Bank_Name_Validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust_Vendor_Detail_About_Vendor_Bank_Name_Validation</shortDescription>
+        <value>Bank name is required for ACH and WIRE payment operation.</value>
+    </labels>
+    <labels>
+        <fullName>Cust_Vendor_Case_Submission_Success_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cust_Vendor_Case_Submission_Success_Message</shortDescription>
+        <value>Case Created Successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Sign_In_Username_Required_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>If username field is empty, then show the required message.</shortDescription>
+        <value>Please enter an email.</value>
+    </labels>
+    <labels>
+        <fullName>Sign_In_Password_Required_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>If password field is empty, then show the required message.</shortDescription>
+        <value>Please enter a password.</value>
+    </labels>
+    <labels>
+        <fullName>Sign_In_VenLink_Term_Required_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check the checkbox to agree to the VenLink Terms in order to sign in.</shortDescription>
+        <value>Please accept the VenLink terms.</value>
+    </labels>
+</CustomLabels>

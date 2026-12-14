@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read bell notifications from Bell icon.</description>
+    <label>Customer Portal Bell Notification</label>
+    <pluralLabel>Customer Portal Bell Notifications</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

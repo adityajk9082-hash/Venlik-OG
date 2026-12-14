@@ -1,0 +1,125 @@
+<template>
+    <!-- Lightning Card for Veriforce Sync Operations -->
+    <lightning-card title="Veriforce Data Synchronization" icon-name="utility:sync">
+        <div class="slds-p-horizontal_medium">
+            <!-- Checkboxes Grid -->
+            <div class="slds-grid slds-gutters slds-wrap slds-p-bottom_medium" style="max-width: 100%; margin-left: -0.25rem; margin-right: -0.25rem;">
+                <template for:each={syncDataOptions} for:item="option">
+                    <div key={option.value} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-medium-size_1-of-3 slds-p-bottom_small" style="padding-left: 0.25rem; padding-right: 0.25rem;">
+                        <lightning-input
+                            type="checkbox"
+                            label={option.label}
+                            value={option.value}
+                            checked={option.checked}
+                            onchange={handleCheckboxChange}
+                            style="--slds-c-checkbox-label-text-color: #181818; --slds-c-checkbox-label-font-weight: 500; font-size: 0.875rem;">
+                        </lightning-input>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Sync Data Button -->
+            <div class="slds-text-align_center slds-p-bottom_medium">
+                <lightning-button 
+                    label="Sync Data" 
+                    onclick={handleSyncData} 
+                    variant="brand"
+                    disabled={isSyncing}
+                    class="slds-m-bottom_small"
+                    style="width: 200px; height: 40px;">
+                </lightning-button>
+
+                <template if:true={isSyncing}>
+                    <div class="slds-text-align_center slds-p-top_small">
+                        <lightning-spinner alternative-text="Syncing Data..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </lightning-card>
+
+    <!-- Info Toast for Start Sync -->
+    <template if:true={showInfoToast}>
+        <div class="slds-notify_container slds-is-relative" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+            <div class="slds-notify slds-notify_toast slds-theme_info" role="status">
+                <span class="slds-assistive-text">Info</span>
+                <div class="slds-notify__content">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:info" alternative-text="Info" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h2 class="slds-text-heading_small">Syncing Started</h2>
+                            <p>Sync operation started, it will take some time. Please wait...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-notify__close">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close" 
+                        onclick={closeInfoToast}
+                        variant="bare-inverse">
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Success Toast -->
+    <template if:true={showSuccessToast}>
+        <div class="slds-notify_container slds-is-relative" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+            <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                <span class="slds-assistive-text">Success</span>
+                <div class="slds-notify__content">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:success" alternative-text="Success" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h2 class="slds-text-heading_small">Success</h2>
+                            <p>{resultMessage}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-notify__close">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close" 
+                        onclick={closeToast}
+                        variant="bare-inverse">
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Error Toast -->
+    <template if:true={showErrorToast}>
+        <div class="slds-notify_container slds-is-relative" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+            <div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+                <span class="slds-assistive-text">Error</span>
+                <div class="slds-notify__content">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:error" alternative-text="Error" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h2 class="slds-text-heading_small">Error</h2>
+                            <p>{resultMessage}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-notify__close">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close" 
+                        onclick={closeToast}
+                        variant="bare-inverse">
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

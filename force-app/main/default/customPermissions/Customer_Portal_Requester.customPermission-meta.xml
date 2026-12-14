@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Requestor permission for custom code checks</description>
+    <isLicensed>false</isLicensed>
+    <label>Customer Portal Requester</label>
+</CustomPermission>

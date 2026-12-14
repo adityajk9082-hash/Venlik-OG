@@ -1,0 +1,148 @@
+<!--
+   @description       : Header component for the application
+   @group             : 
+   @last modified on  : 12-09-2024
+   @last modified by  : Prem Pal - Hypermatica
+-->
+<template>
+  <!-- Navbar start -->
+  <header class="fixed top-0 w-10/12 right-0 z-30">
+    <div
+      class="sm:flex lg:grid items-center justify-center gap-4 pt-4 pl-4 pr-4 lg:grid-cols-3"
+    >
+      <div class="col-span-1">
+        <!-- TODO: Add breadcrumb later -->
+        <!-- <div class="hi <div class="col-span-1">dden sm:block text-sm font-medium">Vendors</div> -->
+      </div>
+      <div class="col-span-2">
+        <div class="grid grid-cols-6 gap-4">
+          <div class="col-span-3 flex justify-end gap-4">
+            <div class="lg:hidden overflow-hidden col-span-2">
+              <img src={image} alt="Logo" class="size-16" onclick={handleHomePage} />
+            </div>
+          </div>
+          <div class="col-span-3 flex justify-end gap-4 items-center">
+            <!--TODO: Toggle Button-->
+            <!-- <div class="lg:flex justify-end gap-4 hidden">
+                            <div class="leading-tight text-sm font-normal">Vendor</div>
+                            <div class="">
+                                <div class="flex items-center bg-teal-500 h-5 w-10 border rounded-full pl-5">
+                                    <div class="h-4 w-4 border rounded-full bg-white"></div>
+                                </div>
+                            </div>
+                            <div class="leading-tight text-sm font-normal">Customer</div>
+                        </div> -->
+            <!-- <div
+              class="flex items-center justify-center bell_icon rounded-full border-gray-800"
+            > -->
+              <!-- <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                    d="M12 5.365V3m0 2.365a5.338 5.338 0 0 1 5.133 5.368v1.8c0 2.386 1.867 2.982 1.867 4.175 0 .593 0 1.292-.538 1.292H5.538C5 18 5 17.301 5 16.708c0-1.193 1.867-1.789 1.867-4.175v-1.8A5.338 5.338 0 0 1 12 5.365ZM8.733 18c.094.852.306 1.54.944 2.112a3.48 3.48 0 0 0 4.646 0c.638-.572 1.236-1.26 1.33-2.112h-6.92Z" />
+                            </svg> -->
+              <!-- <c-notifications></c-notifications> -->
+            <!-- </div> -->
+
+           
+            <!-- Menu icon for mobile view -->
+            <div
+              class="flex lg:hidden items-center justify-center h-8 w-8 border rounded-full border-gray-800 cursor-pointer bell_icon flex-shrink-0"  onclick={handleSidebarToggle}
+            >
+              <!-- <svg
+                class="w-6 h-6 text-gray-800 dark:text-white"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              > -->
+              <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+              </svg>
+              
+                <!-- <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                  d="M9 8h10M9 12h10M9 16h10M4.99 8H5m-.02 4h.01m0 4H5"
+                />
+              </svg> -->
+                        <!-- Profile icon -->
+                        <!-- <div class="hidden sm:block md:block" onclick={handleOpenProfile} title="Profile" >
+                            <svg class="w-10 h-10 text-gray-800 dark:text-white cursor-pointer" aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" >
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </div> -->
+                        <!-- <div
+                            class="flex lg:hidden items-center justify-center h-8 w-8 border rounded-full border-gray-800 cursor-pointer" title="Menu">
+                </div> -->
+            </div>
+             <!-- Profile icon -->
+             <div class="" onclick={handleOpenProfile} tabindex="0" onblur={isProfileOptionsClose} title="Profile">
+              <svg
+                class="w-10 h-10 text-gray-800 dark:text-white cursor-pointer"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+              <template if:true={isProfileOpen}>
+                <div class="absolute right-0 w-44 rounded-md shadow-lg bg-white z-10" onmouseleave={isProfileClose}>
+                  <ul class="py-1 text-gray-600">
+                    <li class="cursor-pointer px-4 py-2 hover:bg-gray-200" title={userName}>
+                      <div>
+                        {userDetails}
+                      </div>
+                    </li>
+                    <li
+                      class="cursor-pointer px-4 py-2 hover:bg-gray-200"
+                      onclick={handleUserProfile}
+                    >
+                      User Profile
+                    </li>
+                    <template if:true={showAccountProfile}>
+                      <li
+                        class="cursor-pointer px-4 py-2 hover:bg-gray-200"
+                        onclick={handleAccountProfile}
+                      >
+                        Account Profile
+                      </li>
+                    </template>
+                    <!-- <li class="cursor-pointer px-4 py-2 hover:bg-gray-200">
+                                Settings
+                            </li>
+                            <li class="cursor-pointer px-4 py-2 hover:bg-gray-200">
+                                Help
+                            </li>
+                            <li class="cursor-pointer px-4 py-2 hover:bg-gray-200">
+                                Language
+                            </li> -->
+                    <li
+                      class="cursor-pointer px-4 py-2 hover:bg-gray-200 text-red-500 border-t"
+                      onclick={handleLogout}
+                    >
+                      Log Out
+                    </li>
+                  </ul>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+</template>

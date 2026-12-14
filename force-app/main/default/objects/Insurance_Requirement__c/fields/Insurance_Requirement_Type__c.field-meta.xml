@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insurance_Requirement_Type__c</fullName>
+    <label>Insurance Requirement Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>General Liability</fullName>
+                <default>false</default>
+                <label>General Liability</label>
+            </value>
+            <value>
+                <fullName>Excess Liability</fullName>
+                <default>false</default>
+                <label>Excess Liability</label>
+            </value>
+            <value>
+                <fullName>Workers Compensation</fullName>
+                <default>false</default>
+                <label>Workers Compensation</label>
+            </value>
+            <value>
+                <fullName>Professional Liability</fullName>
+                <default>false</default>
+                <label>Professional Liability</label>
+            </value>
+            <value>
+                <fullName>Auto Liability</fullName>
+                <default>false</default>
+                <label>Auto Liability</label>
+            </value>
+            <value>
+                <fullName>Contractors Equipment Liability</fullName>
+                <default>false</default>
+                <label>Contractors Equipment Liability</label>
+            </value>
+            <value>
+                <fullName>Aircraft Liability</fullName>
+                <default>false</default>
+                <label>Aircraft Liability</label>
+            </value>
+            <value>
+                <fullName>UAV Liability</fullName>
+                <default>false</default>
+                <label>UAV Liability</label>
+            </value>
+            <value>
+                <fullName>Cyber Liability</fullName>
+                <default>false</default>
+                <label>Cyber Liability</label>
+            </value>
+            <value>
+                <fullName>Asbestos Liability</fullName>
+                <default>false</default>
+                <label>Asbestos Liability</label>
+            </value>
+            <value>
+                <fullName>Control of Well</fullName>
+                <default>false</default>
+                <label>Control of Well</label>
+            </value>
+            <value>
+                <fullName>Underground Resources &amp; Equipment Liability</fullName>
+                <default>false</default>
+                <label>Underground Resources &amp; Equipment Liability</label>
+            </value>
+            <value>
+                <fullName>Errors and Omissions</fullName>
+                <default>false</default>
+                <label>Errors and Omissions</label>
+            </value>
+            <value>
+                <fullName>Pollution Liability</fullName>
+                <default>false</default>
+                <label>Pollution Liability</label>
+            </value>
+            <value>
+                <fullName>Employers Liability</fullName>
+                <default>false</default>
+                <label>Employers Liability</label>
+            </value>
+            <value>
+                <fullName>Marcel Exception</fullName>
+                <default>false</default>
+                <label>Marcel Exception</label>
+            </value>
+            <value>
+                <fullName>Unmanned Aircraft Liability</fullName>
+                <default>false</default>
+                <label>Unmanned Aircraft Liability</label>
+            </value>
+            <value>
+                <fullName>Certificate Holder</fullName>
+                <default>false</default>
+                <label>Certificate Holder</label>
+            </value>
+            <value>
+                <fullName>Stop Gap</fullName>
+                <default>false</default>
+                <label>Stop Gap</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

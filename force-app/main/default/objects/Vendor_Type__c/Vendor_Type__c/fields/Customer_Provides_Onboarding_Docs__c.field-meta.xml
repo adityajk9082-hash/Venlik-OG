@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Provides_Onboarding_Docs__c</fullName>
+    <label>Customer Provides Onboarding Docs?</label>
+    <inlineHelpText>Will you be responsible for collecting onboarding documents for this vendor type?</inlineHelpText>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Yes_No</valueSetName>
+    </valueSet>
+</CustomField>

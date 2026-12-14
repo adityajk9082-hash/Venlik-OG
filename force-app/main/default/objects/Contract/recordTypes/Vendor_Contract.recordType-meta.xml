@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor_Contract</fullName>
+    <active>true</active>
+    <description>This is a contract between customers and their vendors</description>
+    <label>Vendor Contract</label>
+    <picklistValues>
+        <picklist>Agreement_Types__c</picklist>
+        <values>
+            <fullName>Additional Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confidentiality Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispute Resolution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IVAF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Contractor Agreement %28ICA%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Master Service Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non Disclosure Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subscription Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Terms %26 Conditions %28T%26C%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Signed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Approval Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Signature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendor Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendor Signed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

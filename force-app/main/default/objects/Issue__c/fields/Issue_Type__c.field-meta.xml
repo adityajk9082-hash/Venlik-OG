@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Type__c</fullName>
+    <label>Issue Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Issue_Category__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Incident</fullName>
+                <default>false</default>
+                <label>Incident</label>
+            </value>
+            <value>
+                <fullName>Conflict of Interest</fullName>
+                <default>false</default>
+                <label>Conflict of Interest</label>
+            </value>
+            <value>
+                <fullName>Bank Verification</fullName>
+                <default>false</default>
+                <label>Bank Verification</label>
+            </value>
+            <value>
+                <fullName>IRS Verification</fullName>
+                <default>false</default>
+                <label>IRS Verification</label>
+            </value>
+            <value>
+                <fullName>Expired Certificate of Insurance (COI)</fullName>
+                <default>false</default>
+                <label>Expired Certificate of Insurance (COI)</label>
+            </value>
+            <value>
+                <fullName>Non-compliant Certificate of Insurance (COI)</fullName>
+                <default>false</default>
+                <label>Non-compliant Certificate of Insurance (COI)</label>
+            </value>
+            <value>
+                <fullName>Expired Agreement</fullName>
+                <default>false</default>
+                <label>Expired Agreement</label>
+            </value>
+            <value>
+                <fullName>No Agreement on File</fullName>
+                <default>false</default>
+                <label>No Agreement on File</label>
+            </value>
+            <value>
+                <fullName>Expired Pricing</fullName>
+                <default>false</default>
+                <label>Expired Pricing</label>
+            </value>
+            <value>
+                <fullName>No Pricing on File</fullName>
+                <default>false</default>
+                <label>No Pricing on File</label>
+            </value>
+            <value>
+                <fullName>Business Registration/Entity Verification</fullName>
+                <default>false</default>
+                <label>Business Registration/Entity Verification</label>
+            </value>
+            <value>
+                <fullName>Permitting and Regulatory</fullName>
+                <default>false</default>
+                <label>Permitting and Regulatory</label>
+            </value>
+            <value>
+                <fullName>Professional Licenses</fullName>
+                <default>false</default>
+                <label>Professional Licenses</label>
+            </value>
+            <value>
+                <fullName>Transportation</fullName>
+                <default>false</default>
+                <label>Transportation</label>
+            </value>
+            <value>
+                <fullName>Ownership and Management Structure</fullName>
+                <default>false</default>
+                <label>Ownership and Management Structure</label>
+            </value>
+            <value>
+                <fullName>Sanction and Watchlist Screening</fullName>
+                <default>false</default>
+                <label>Sanction and Watchlist Screening</label>
+            </value>
+            <value>
+                <fullName>Open Source Inquiries</fullName>
+                <default>false</default>
+                <label>Open Source Inquiries</label>
+            </value>
+            <value>
+                <fullName>Credit Worthiness</fullName>
+                <default>false</default>
+                <label>Credit Worthiness</label>
+            </value>
+            <value>
+                <fullName>No Bank Assessment on file</fullName>
+                <default>false</default>
+                <label>No Bank Assessment on file</label>
+            </value>
+            <value>
+                <fullName>Financial Statement Review</fullName>
+                <default>false</default>
+                <label>Financial Statement Review</label>
+            </value>
+            <value>
+                <fullName>Uncategorized</fullName>
+                <default>false</default>
+                <label>Uncategorized</label>
+            </value>
+            <value>
+                <fullName>Vendor Corrective Action</fullName>
+                <default>false</default>
+                <label>Vendor Corrective Action</label>
+            </value>
+            <value>
+                <fullName>High TRIR Score</fullName>
+                <default>false</default>
+                <label>High TRIR Score</label>
+            </value>
+            <value>
+                <fullName>High EMR Rate</fullName>
+                <default>false</default>
+                <label>High EMR Rate</label>
+            </value>
+            <value>
+                <fullName>Fatalities</fullName>
+                <default>false</default>
+                <label>Fatalities</label>
+            </value>
+            <value>
+                <fullName>Regulatory and Compliance</fullName>
+                <default>false</default>
+                <label>Regulatory and Compliance</label>
+            </value>
+            <value>
+                <fullName>Deposit Slip</fullName>
+                <default>false</default>
+                <label>Deposit Slip</label>
+            </value>
+            <value>
+                <fullName>W9</fullName>
+                <default>false</default>
+                <label>W9</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Data Protection and Access Control</fullName>
+                <default>false</default>
+                <label>Data Protection and Access Control</label>
+            </value>
+            <value>
+                <fullName>No Insurance on File</fullName>
+                <default>false</default>
+                <label>No Insurance on File</label>
+            </value>
+            <value>
+                <fullName>Missing Primary Insurance Agent</fullName>
+                <default>false</default>
+                <label>Missing Primary Insurance Agent</label>
+            </value>
+            <value>
+                <fullName>Missing Secondary Insurance Agent</fullName>
+                <default>false</default>
+                <label>Missing Secondary Insurance Agent</label>
+            </value>
+            <value>
+                <fullName>No Health and Safety Assessment on File</fullName>
+                <default>false</default>
+                <label>No Health and Safety Assessment on File</label>
+            </value>
+            <value>
+                <fullName>No Risk Assessment on File</fullName>
+                <default>false</default>
+                <label>No Risk Assessment on File</label>
+            </value>
+            <value>
+                <fullName>No Cyber Security Assessment on File</fullName>
+                <default>false</default>
+                <label>No Cyber Security Assessment on File</label>
+            </value>
+            <value>
+                <fullName>Missing Primary Contact</fullName>
+                <default>false</default>
+                <label>Missing Primary Contact</label>
+            </value>
+            <value>
+                <fullName>Finicial Statement Review</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Finicial Statement Review</label>
+            </value>
+            <value>
+                <fullName>No IRS Assessment on File</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>No IRS Assessment on File</label>
+            </value>
+            <value>
+                <fullName>Non-compliant Certifcate of Insurance (COI)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Non-compliant Certifcate of Insurance (COI)</label>
+            </value>
+            <value>
+                <fullName>Primary Insurance Agent</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Primary Insurance Agent</label>
+            </value>
+            <value>
+                <fullName>Professional Liscences</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Professional Liscences</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Vendor Onboarding Assessments</controllingFieldValue>
+            <valueName>Conflict of Interest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor Onboarding Assessments</controllingFieldValue>
+            <valueName>Bank Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor Onboarding Assessments</controllingFieldValue>
+            <valueName>IRS Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor Onboarding Assessments</controllingFieldValue>
+            <valueName>No Bank Assessment on file</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>Expired Certificate of Insurance (COI)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>Non-compliant Certificate of Insurance (COI)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>No Insurance on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>Missing Primary Insurance Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>Missing Secondary Insurance Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Insurance</controllingFieldValue>
+            <valueName>No Risk Assessment on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agreements</controllingFieldValue>
+            <valueName>Expired Agreement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agreements</controllingFieldValue>
+            <valueName>No Agreement on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pricing</controllingFieldValue>
+            <valueName>Expired Pricing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pricing</controllingFieldValue>
+            <valueName>No Pricing on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Business Registration/Entity Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Permitting and Regulatory</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Transportation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Ownership and Management Structure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Sanction and Watchlist Screening</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Open Source Inquiries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Credit Worthiness</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Financial Statement Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Uncategorized</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <controllingFieldValue>Health and Safety</controllingFieldValue>
+            <controllingFieldValue>Cyber Security &amp; Data Protection</controllingFieldValue>
+            <valueName>Vendor Corrective Action</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Due Diligence</controllingFieldValue>
+            <valueName>Data Protection and Access Control</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Health and Safety</controllingFieldValue>
+            <valueName>High TRIR Score</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Health and Safety</controllingFieldValue>
+            <valueName>High EMR Rate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Health and Safety</controllingFieldValue>
+            <valueName>Fatalities</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Health and Safety</controllingFieldValue>
+            <valueName>No Health and Safety Assessment on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyber Security &amp; Data Protection</controllingFieldValue>
+            <valueName>Regulatory and Compliance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyber Security &amp; Data Protection</controllingFieldValue>
+            <valueName>No Cyber Security Assessment on File</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Missing Onboarding Documents</controllingFieldValue>
+            <valueName>Deposit Slip</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Missing Onboarding Documents</controllingFieldValue>
+            <valueName>W9</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Missing Onboarding Documents</controllingFieldValue>
+            <valueName>Pricing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Missing Contact Information</controllingFieldValue>
+            <valueName>Missing Primary Contact</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

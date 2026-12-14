@@ -1,0 +1,15 @@
+<!--
+  @description       : 
+  @author            : Prem Pal
+  @group             : 
+  @last modified on  : 12-01-2024
+  @last modified by  : Prem Pal - Hypermatica
+-->
+<template>
+  <template if:true={rendernow}>
+    <c-toast></c-toast>
+    <section data-f6-region>
+      <slot> </slot>
+    </section>
+  </template>
+</template>

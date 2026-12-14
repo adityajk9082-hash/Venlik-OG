@@ -1,0 +1,24 @@
+<!--
+  @description       : 
+  @author            : Prem Pal
+  @group             : 
+  @last modified on  : 12-08-2024
+  @last modified by  : Prem Pal - Hypermatica
+-->
+<template>
+  <template if:true={showPage}>
+    <c-toast></c-toast>
+    <div class="grid lg:grid-cols-12">
+      <div class={items}>
+        <c-cust_side-bar></c-cust_side-bar>
+      </div>
+      <div class="lg:col-span-10 flex flex-col min-h-screen">
+        <c-header  ontogglesidebar={toggleSidebar}></c-header>
+        <section data-f6-region class="flex-grow pt-12">
+          <slot></slot>
+        </section>
+        <c-footer></c-footer>
+      </div>
+    </div>
+  </template>
+</template>

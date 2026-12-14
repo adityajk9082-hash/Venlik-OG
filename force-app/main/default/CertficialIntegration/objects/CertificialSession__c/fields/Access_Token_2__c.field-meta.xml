@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Token_2__c</fullName>
+    <description>Stores the second 200 characters of access token required to authenticate API requests to Certificial.</description>
+    <inlineHelpText>Stores the second 200 characters of access token required to authenticate API requests to Certificial.</inlineHelpText>
+    <label>Access Token 2</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

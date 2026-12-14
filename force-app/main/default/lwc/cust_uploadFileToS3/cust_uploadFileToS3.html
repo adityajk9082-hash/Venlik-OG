@@ -1,0 +1,61 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 04-05-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <template if:true={showLoading}>
+        <lightning-spinner
+          alternative-text="Loading"
+          variant="inverse"
+        ></lightning-spinner>
+      </template>    
+    <!-- <div class="fileUploadBox">
+        <lightning-input
+            type="file"
+            label="Select File"
+            accept=".pdf,.jpeg,.png,.jpg"
+            onchange={handleFileUpload}
+        ></lightning-input>
+        <div class="fileSupportLines">
+            <div class="maxfilesize">Supported format: PDF, JPG, PNG only</div>
+            <div class="maxfilesize">Maximum size: 10MB</div>
+        </div>
+    </div> -->
+    <template if:false={isGuestUser}>
+       <label for="file-upload" class="block text-sm font-bold text-gray-900 mb-2 mt-2">Upload file</label>
+<div class="w-[400px] relative border-2 border-gray-300 border-dashed rounded-lg p-6 mb-4" 
+     id="dropzone" 
+     ondragover={handleDragOver}
+     ondrop={handleDrop}
+     ondragleave={handleDragLeave}>
+
+  <!-- Hidden File Input -->
+  <input id="file-upload" 
+         type="file" 
+         class="absolute inset-0 w-full h-full opacity-0 z-50" 
+         onchange={handleFileUpload} />
+
+  <!-- Visual Drag Area -->
+  <div class="text-center pointer-events-none">
+    <svg class="mx-auto h-12 w-12" fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M19,13a1,1,0,0,0-1,1v.38L16.52,12.9a2.79,2.79,0,0,0-3.93,0l-.7.7L9.41,11.12a2.85,2.85,0,0,0-3.93,0L4,12.6V7A1,1,0,0,1,5,6h7a1,1,0,0,0,0-2H5A3,3,0,0,0,2,7V19a3,3,0,0,0,3,3H17a3,3,0,0,0,3-3V14A1,1,0,0,0,19,13ZM5,20a1,1,0,0,1-1-1V15.43l2.9-2.9a.79.79,0,0,1,1.09,0l3.17,3.17,0,0L15.46,20Zm13-1a.89.89,0,0,1-.18.53L13.31,15l.7-.7a.77.77,0,0,1,1.1,0L18,17.21ZM22.71,4.29l-3-3a1,1,0,0,0-.33-.21,1,1,0,0,0-.76,0,1,1,0,0,0-.33.21l-3,3a1,1,0,0,0,1.42,1.42L18,4.41V10a1,1,0,0,0,2,0V4.41l1.29,1.3a1,1,0,0,0,1.42,0A1,1,0,0,0,22.71,4.29Z"></path></g></svg>
+
+    <h3 class="mt-2 text-sm font-medium text-gray-900">
+      <label for="file-upload" class="relative cursor-pointer">
+        <span>Drag and drop</span>
+        <span class="text-indigo-600 font-semibold cursor-pointer"> or browse </span>
+        <span>to upload</span>
+      </label>
+    </h3>
+
+    <p class="mt-1 text-xs text-gray-500">{label.AllowedFileFormats}</p>
+  </div>
+
+  <!-- Image Preview -->
+  <img src="" class="mt-4 mx-auto max-h-40 hidden" id="preview" />
+</div>
+
+</template>
+</template>

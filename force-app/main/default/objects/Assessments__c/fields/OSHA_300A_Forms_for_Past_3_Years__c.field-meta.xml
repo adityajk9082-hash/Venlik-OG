@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OSHA_300A_Forms_for_Past_3_Years__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>OSHA 300A Forms for Past 3 Years</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

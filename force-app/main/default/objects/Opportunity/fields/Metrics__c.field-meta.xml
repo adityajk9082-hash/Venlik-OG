@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Metrics__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Goal to decrease G&amp;A costs across the board by 5%.  Improve operational efficiency w/ vendor onboarding and ongoing management.
+Expecting to increase total operational vendors by 20% in next 2 years.</inlineHelpText>
+    <label>Metrics</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Automobile_Liability</fullName>
+    <active>true</active>
+    <label>Automobile Liability</label>
+    <picklistValues>
+        <picklist>Does_Insurance_Expire__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Insurance_Requirement_Type__c</picklist>
+        <values>
+            <fullName>Aircraft Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asbestos Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contractors Equipment Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control of Well</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cyber Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Errors and Omissions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excess Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pollution Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UAV Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Underground Resources %26 Equipment Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workers Compensation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Insurance_Variance_Granted__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Policy_Verification_Status__c</picklist>
+        <values>
+            <fullName>COMPLIANCE ISSUE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>COMPLIANT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_Variance_Granted__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type__c</picklist>
+        <values>
+            <fullName>Alternative Employers Endorsement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto Pollution- CA 9948</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Blowout and Cratering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bodily Injury and Property</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Explosion%2C Collapse%2C and Underground</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product and Completed Operations</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>verificationStatus__c</picklist>
+        <values>
+            <fullName>Unapproved</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

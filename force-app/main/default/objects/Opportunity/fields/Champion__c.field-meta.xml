@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Champion__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Knows Mark from conference and Parsley connections.  A solution would align to corporate G&amp;A reduction intiative and give legal a win in terms of reduction of liability risks.  Has been open to venlink coming onsite for exec briefing.</inlineHelpText>
+    <label>Champion</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Opportunities (Champion)</relationshipLabel>
+    <relationshipName>ChampionOpportunities</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mention_Affilator_or_Related_Employees</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Vendor_Affiliated_or_Related__c  , &apos;Yes&apos;)   &amp;&amp;  ISBLANK(Affiliate_or_Related_Employees__c  )</errorConditionFormula>
+    <errorDisplayField>Affiliate_or_Related_Employees__c</errorDisplayField>
+    <errorMessage>Please mention Affiliate or Related Employees</errorMessage>
+</ValidationRule>

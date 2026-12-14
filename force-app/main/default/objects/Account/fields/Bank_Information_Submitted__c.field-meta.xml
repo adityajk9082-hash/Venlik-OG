@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bank_Information_Submitted__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Flag to indicate when Bank Information (ACH authorization form and voided check or bank letter) has been submitted</description>
+    <label>Bank Information Submitted</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

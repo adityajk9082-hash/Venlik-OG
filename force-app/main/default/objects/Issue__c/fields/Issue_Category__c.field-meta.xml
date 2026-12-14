@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Category__c</fullName>
+    <label>Issue Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Vendor Onboarding Assessments</fullName>
+                <default>false</default>
+                <label>Vendor Onboarding Assessments</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>Agreements</fullName>
+                <default>false</default>
+                <label>Agreements</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Due Diligence</fullName>
+                <default>false</default>
+                <label>Due Diligence</label>
+            </value>
+            <value>
+                <fullName>Health and Safety</fullName>
+                <default>false</default>
+                <label>Health and Safety</label>
+            </value>
+            <value>
+                <fullName>Cyber Security &amp; Data Protection</fullName>
+                <default>false</default>
+                <label>Cyber Security &amp; Data Protection</label>
+            </value>
+            <value>
+                <fullName>Missing Onboarding Documents</fullName>
+                <default>false</default>
+                <label>Missing Onboarding Documents</label>
+            </value>
+            <value>
+                <fullName>Missing Contact Information</fullName>
+                <default>false</default>
+                <label>Missing Contact Information</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

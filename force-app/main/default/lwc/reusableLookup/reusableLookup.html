@@ -1,0 +1,145 @@
+<!--
+  @description       : 
+  @author            : Prem Pal - Hypermatica
+  @group             : 
+  @last modified on  : 11-23-2024
+  @last modified by  : Prem Pal - Hypermatica
+-->
+<template>
+  <div class="slds-form-element m-0">
+    <div class="slds-form-element__control">
+      <div class="slds-combobox_container">
+        <!-- if:false={isValueSelected}-->
+        <div
+          class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open"
+        >
+          <div
+            class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right customClass"
+            role="none"
+          >
+          
+          <label class="slds-form-element__label" for="form-element-03">
+            <template lwc:if={required}> <abbr class="slds-required" title="required">* </abbr></template>{label}</label>
+            <lightning-helptext content={helpText}></lightning-helptext>
+            <lightning-input
+              type="search"
+              class="text-sm custom-padding mb-1"
+              onchange={handleChange}
+              onclick={handleClick}
+              autocomplete="off"
+              label={label}
+              placeholder={placeholder}
+              value={venlinkValue}
+              onblur={handleInputBlur}
+              onkeydown={handleKeyDown}
+              disabled={isDisabled}
+              variant="label-hidden"
+            ></lightning-input>
+          </div>
+        </div>
+      </div>
+      <!-- <template if:true={isValueSelected}>
+                <label class="slds-form-element__label" for="combobox-id-5" id="combobox-label-id-35">{label}</label>
+                <template if:true={required}>
+                    <span style="color:red">*</span>
+                </template>
+                <div tabindex="0" class="slds-combobox_container slds-has-selection">
+                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                            role="none">
+                            <span
+                                class="slds-icon_container slds-icon-standard-account slds-combobox__input-entity-icon"
+                                title="Account">
+                                <lightning-icon icon-name={selectedIconName} alternative-text={selectedIconName}
+                                    size="x-small"></lightning-icon>
+                            </span>
+                            <button type="button"
+                                class="slds-input_faux slds-combobox__input slds-combobox__input-value"
+                                aria-labelledby="combobox-label-id-34 combobox-id-5-selected-value"
+                                id="combobox-id-5-selected-value" aria-controls="listbox-id-5" aria-expanded="false"
+                                aria-haspopup="listbox">
+                                <span class="slds-truncate" id="combobox-value-id-19">{selectedRecordName}</span>
+                            </button>
+                            <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                title="Remove selected option" onclick={handleCommit}>
+                                <lightning-icon icon-name="utility:close" alternative-text="Remove selected option"
+                                    size="x-small"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </template> -->
+      <template if:true={showRecentRecords}>
+        <div
+          id="listbox-id-4"
+          tabindex="0"
+          onblur={handleBlur}
+          onmousedown={handleDivClick}
+          class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid overflow-y-auto"
+          style={dropdownStyles}
+          role="listbox"
+        >
+          <ul class="slds-listbox slds-listbox_vertical" role="presentation" style={listStyles}>
+            <template for:each={recordsList} for:item="rec">
+              <li role="presentation" key={rec.id} class="slds-listbox__item">
+                <!-- Enhanced option with hover effects when hasOtherField is true -->  
+                <template if:true={hasOtherField}>
+                  <div
+                    onclick={handleSelect}
+                    data-id={rec.id}
+                    data-mainfield={rec.mainField}
+                    data-subfield={rec.subField}
+                    class={optionClasses}
+                    style={optionStyles}
+                    role="option"
+                    onmouseenter={handleOptionHover}
+                    onmouseleave={handleOptionLeave}
+                  >
+                    <span class="slds-media__body">
+                      <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                        <div style="display: flex; flex-direction: column; gap: 1px;">
+                          <span style="font-size: 0.9rem; font-weight: 600; color: #181818; line-height: 1.1;">
+                            {rec.mainField}
+                          </span>
+                          <template if:true={rec.subField}>
+                            <span class="slds-text-color_weak" style="font-size: 0.7rem; font-weight: 500; color: #706e6b; line-height: 1.1;">
+                              {rec.subField}
+                            </span>
+                          </template>
+                        </div>
+                      </span>
+                    </span>
+                  </div>
+                </template>
+                
+                <!-- Regular option without hover effects when hasOtherField is false -->
+                <template if:false={hasOtherField}>
+                  <div
+                    onclick={handleSelect}
+                    data-id={rec.id}
+                    data-mainfield={rec.mainField}
+                    data-subfield={rec.subField}
+                    class={optionClasses}
+                    style={optionStyles}
+                    role="option"
+                  >
+                    <span class="slds-media__body">
+                      <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                        <span>
+                          <mark>{rec.mainField}</mark>
+                          <template if:true={rec.subField}>
+                            <span class="slds-text-color_strong"><strong> - {rec.subField}</strong></span>
+                          </template>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                </template>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

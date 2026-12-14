@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Own_Rent_Borrow_or_Lease_Equipment__c</fullName>
+    <inlineHelpText>Does your company use any tools or equipment valued over $250,000 or borrow, rent, or lease any tools and equipment in order to perform its’ work?</inlineHelpText>
+    <label>Own,Rent, Borrow, Lease Equipment&gt;$250K?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Yes_No</valueSetName>
+    </valueSet>
+</CustomField>

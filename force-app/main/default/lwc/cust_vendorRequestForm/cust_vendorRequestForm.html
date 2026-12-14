@@ -1,0 +1,1098 @@
+<!--
+  @description       : 
+  @author            : Prem Pal - Hypermatica
+  @group             : 
+  @last modified on  : 12-08-2024
+  @last modified by  : Prem Pal - Hypermatica
+-->
+<template>
+  <template if:true={showLoading}>
+    <lightning-spinner
+      alternative-text="Loading"
+      variant="inverse"
+    ></lightning-spinner>
+  </template>
+  <!--New Vendor Request header end here-->
+  <div class="py-2"></div>
+
+  <!-- Step progress bar-->
+  <div class="flex items-center justify-center gap-4 pb-5">
+    <div
+      if:false={isStep1}
+      class="w-5 h-5 border text-white bg-teal-700 border-teal-500 rounded-full text-xs flex items-center justify-center"
+    >
+      1
+    </div>
+    <div
+      if:true={isStep1}
+      class="w-5 h-5 border border-teal-500 rounded-full text-xs flex items-center justify-center"
+    >
+      1
+    </div>
+    <div class="text-gray-600 text-xs">
+      <svg
+        class={step2IconClasses}
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="m7 16 4-4-4-4m6 8 4-4-4-4"
+        />
+      </svg>
+    </div>
+    <div
+      if:true={isStep1False}
+      class="w-5 h-5 border text-white bg-teal-700 border-teal-500 rounded-full text-xs flex items-center justify-center"
+    >
+      2
+    </div>
+    <div if:false={isStep1False} class={step2Classes}>2</div>
+    <div class="text-gray-600 text-xs">
+      <svg
+        class={step3IconClasses}
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="m7 16 4-4-4-4m6 8 4-4-4-4"
+        />
+      </svg>
+    </div>
+    <div class={step3Classes}>3</div>
+  </div>
+
+  <div>
+    <!-- Step 1 Template -->
+    <template if:true={isStep1}>
+      <!-- Scrollable container for Step 1-->
+
+      <div class="px-4 overflow-auto lg:h-72" style="height: 400px">
+        <!-- New Vendor Request fields -->
+
+        <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3">
+          <!-- <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2 flex">Account Name
+                        <span class="text-red-500">*</span>
+                    </label>
+                    <input name="accountName" type="text" value={vendorRequest.accountName}
+                        class="w-full px-4 py-2 border text-sm bg-gray-100 border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-200"
+                        placeholder="Account Name" onchange={handleInputChange} data-field="accountName" data-required="true"/>
+                </div> -->
+          <div>
+            <lightning-input
+              name="accountName"
+              type="text"
+              label="Vendor Name"
+              value={vendorRequest.accountName}
+              onchange={handleInputChange}
+              placeholder="Vendor Name"
+              data-field="accountName"
+              max-length="40"
+              required
+              autocomplete="new-password"
+            ></lightning-input>
+          </div>
+
+          <div>
+            <!-- <lightning-combobox
+              name="vendorType"
+              label="Vendor Type"
+              value={vendorRequest.vendorType}
+              data-field="vendorType"
+              options={vendorTypePicklistOptions}
+              onchange={handleInputChange}
+            ></lightning-combobox> -->
+            <c-reusable-lookup
+              class="vendor-type-input-lookup"
+              label="Vendor Type"
+              selected-icon-name="standard:contact"
+              placeholder="Vendor Type"
+              object-label="Vendor Type"
+              object-api-name="Vendor_Type__c"
+              field-api-name="Name"
+              filter-clause={vendorTypeLookupfilterclause}
+              help-text="Please enter to add new vendor type"
+              onvalueselected={handleVendorTypeSelected}
+              onvaluedeselected={handleVendorTypeDeselected}
+              autocomplete="new-password"
+              required
+              venlink-value={selectedVendorTypeName}
+              selected-record-id={selectedVendorTypeId}
+              selected-name={selectedVendorTypeName}
+          ></c-reusable-lookup>
+          </div>
+        </div>
+
+        <!-- Vendor Type dropdown -->
+        <!-- <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 pt-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Vendor Type</label>
+                    <select name="VendorType"
+                        class="w-full px-4 py-2 border bg-gray-100 border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-200"
+                        onchange={handleInputChange} data-field="vendorType">
+                        <option value="">Select Vendor Type</option>
+                        <template for:each={vendorTypevendorTypePicklistOptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+                </div>
+            </div> -->
+        <!-- Business Case textarea -->
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 pt-4">
+          <div>
+            <lightning-textarea
+              name="businessCase"
+              onchange={handleInputChange}
+              data-field="businessCase"
+              label="Business Case"
+              placeholder="Enter business case"
+              value={vendorRequest.businessCase}
+              max-length="255"
+              required
+              autocomplete="new-password"
+            ></lightning-textarea>
+          </div>
+        </div>
+        <!-- Primary Contact Header -->
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <h1 class="text-base font-semibold mb-4">Primary Contact</h1>
+        </div>
+        <!-- Primary Contact fields -->
+        <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3">
+          <div>
+            <lightning-input
+              label="First Name"
+              name="firstName"
+              type="text"
+              value={vendorRequest.firstName}
+              placeholder="First Name"
+              onchange={handleInputChange}
+              max-length="40"
+              required
+              autocomplete="new-password"
+            ></lightning-input>
+          </div>
+          <div>
+            <lightning-input
+              label="Last Name"
+              name="lastName"
+              type="text"
+              value={vendorRequest.lastName}
+              placeholder="Last Name"
+              onchange={handleInputChange}
+              max-length="40"
+              data-field="lastName"
+              required
+              autocomplete="new-password"
+            ></lightning-input>
+          </div>
+        </div>
+        <!-- Email and Phone fields with icons -->
+        <div
+          class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 pt-4 gap-3"
+        >
+          <div
+            class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left"
+          >
+            <!-- <lightning-icon 
+                        icon-name="utility:email" 
+                        size="small" 
+                        alternative-text="Approval Icon" 
+                        class="slds-input__icon slds-input__icon_left">
+                    </lightning-icon> -->
+            <lightning-input
+              name="email"
+              type="email"
+              value={vendorRequest.email}
+              placeholder="Email"
+              label="Email"
+              onchange={handleInputChange}
+              data-field="email"
+              required
+              autocomplete="new-password"
+            >
+            </lightning-input>
+          </div>
+
+          <div
+            class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left"
+          >
+            <!-- <lightning-icon 
+                        icon-name="utility:email" 
+                        size="small" 
+                        alternative-text="Approval Icon" 
+                        class="slds-input__icon slds-input__icon_left">
+                    </lightning-icon> -->
+            <lightning-input
+              name="phone"
+              type="tel"
+              value={vendorRequest.phone}
+              label="Phone"
+              placeholder="Phone"
+              onchange={handleInputChange}
+              data-field="phone"
+              pattern="[0-9()\- ]*"
+              required
+              autocomplete="new-password"
+            >
+            </lightning-input>
+          </div>
+        </div>
+      </div>
+      <!-- Next Button -->
+      <div class="flex justify-end py-4 px-4">
+        <button
+          class="rounded-lg border bg-gray-900 text-white px-4 py-2 cursor-pointer"
+          onclick={handleNext}
+        >
+          Next
+        </button>
+      </div>
+    </template>
+
+    <template if:true={isExistAccountNameStep2}>
+  <div class="px-4 py-6">
+    <div class="p-2 mb-4 flex items-center border border-red-500 rounded bg-orange-100">
+  <span class="material-symbols-outlined text-red-600 ml-2">warning</span>
+  <h2 class="text-sm ml-2 font-semibold text-gray-800 text-left">
+    Vendors with similar details exist
+  </h2>
+</div>
+ 
+    <div class="border border-gray-400 rounded-lg overflow-hidden">
+      <table class="min-w-full table-fixed text-sm text-left text-gray-700">
+        <thead class="bg-gray-100 sticky top-0 z-10">
+          <tr>
+  <th class="uppercase text-xs font-semibold text-gray-500 px-2 py-4 text-left border-b border-gray-400" style="width: 40px;">
+    no
+  </th>
+  <th class="w-1/2 px-4 py-2 font-semibold text-gray-500 border-b border-gray-400">
+    Account Name
+  </th>
+  <th class="w-1/2 px-2 py-2 font-semibold text-gray-500 border-b border-gray-400">
+    Primary Contact Email
+  </th>
+</tr>
+ 
+        </thead>
+      </table>
+ 
+      <div class="h-56 overflow-scroll">
+        <table class="min-w-full table-fixed text-sm text-left text-gray-700">
+          <tbody>
+            <template for:each={existRecords} for:item="record">
+              <tr key={record.vendorId}
+                  data-type={record.vendorId}
+                  onclick={handleRecordClick}
+                  class="hover:bg-gray-50 cursor-pointer border-b border-gray-400">
+                <td class="px-4 py-4 whitespace-nowrap text-xs font-semibold text-gray-900" style="width: 40px;">
+                  {record.index}
+                </td>
+                <td class="w-1/2 px-4 py-2 text-gray-900 truncate font-semibold">
+                  <div class="flex items-center gap-2">
+                    <span class="hover:text-blue-600 truncate">{record.vendorName}</span>
+                    <svg class="w-5 h-5 text-blue-600 flex-shrink-0"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20" height="20" fill="none"
+                        viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778"/>
+                    </svg>
+                  </div>
+                </td>
+                <td class="w-1/2 px-4 py-2 text-gray-900 truncate">
+                  <template if:true={record.vendorEmail}>
+                    <a href="#"
+                       data-email={record.vendorEmail}
+                       onclick={handleEmailClick}
+                       class="hover:text-blue-800 underline cursor-pointer">
+                      {record.vendorEmail}
+                    </a>
+                  </template>
+                  <template if:false={record.vendorEmail}>
+                    -
+                  </template>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="text-center mt-4 justify-self-start">
+      <h2 class="text-sm font-regular text-gray-800">
+        <p>
+          Would you like to proceed with creating a new vendor request for the account name: <strong>{vendorRequest.accountName}</strong>?
+        </p>
+ 
+      </h2>
+    </div>
+ 
+    <div class="flex justify-between gap-4 mt-4">
+      <button class="text-gray-700 border border-gray-700 rounded-md px-5 py-2 hover:bg-gray-100" onclick={handleNo}>
+        Previous
+      </button>
+      <button class="text-white bg-gray-800 rounded-md px-5 py-2 hover:bg-gray-900" data-type="yes" onclick={handleYes}>
+        Proceed
+      </button>
+    </div>
+  </div>
+    </template>
+
+    <!-- Step 2 Template -->
+    <template if:true={isStep2}>
+      <div class="px-4 lg:h-74" style="height: 400px">
+        <div class="flex flex-col gap-1">
+        <!-- Products & Services Section Start -->
+
+        <!-- Input for Service Category -->
+        <div class="h-40">
+          <h1 class="text-x font-semibold mb-4" for="service-input">
+            Products & Services
+          </h1>
+        
+
+         <!-- Display added Service Categories -->
+         <!-- <div class="flex flex-wrap gap-4 pb-3">
+          <template
+            for:each={vendorRequest.selectedCategories}
+            for:item="category"
+          >
+            <div
+              key={category.id}
+              class="flex items-center justify-center bg-teal-500 px-2 py-2 gap-2 rounded-lg"
+            >
+              <div class="text-sm font-medium text-white">{category.name}</div>
+              <div
+                data-id={category.id}
+                onclick={handleRemoveCategory}
+                class="cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-white"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </template>
+         </div> -->
+
+         <!-- Input for Services -->
+         <div class="">
+          <div class="grid gap-2">
+            <c-reusable-lookup
+              class="service-input-lookup"
+              label="Type a Service"
+              selected-icon-name="standard:contact"
+              placeholder="Type a Service"
+              help-text="Please enter to add new service"
+              object-label="Venlink Product"
+              object-api-name="Venlink_Product__c"
+              field-api-name="Name"
+              other-field-api-name="Risk_Tier__c"
+              other-field-label="RiskTierLabel"
+              filter-clause={serviceLookupfilterclause}
+              available-categories={selectedCategoriesList}
+              onvalueselected={handleVenlinkProductSelected}
+              required
+            >
+            </c-reusable-lookup>
+            <!-- <p class="mt-2 text-sm text-gray-500">Press enter to add a new Service</p> -->
+          </div>
+         </div>
+         <!-- Display added Services -->
+         <div class="flex  gap-4 pb-3 max-h-2 overflow-x-auto whitespace-nowrap">
+          <template
+            for:each={displayVenlinkProducts}
+            for:item="venlinkProduct"
+            for:index="index"
+          >
+            <div
+              key={venlinkProduct.id}
+              class="flex items-center justify-center bg-teal-500 px-3 py-2 gap-2 rounded-lg"
+            >
+              <div class="text-sm font-medium text-white">
+                <div>{venlinkProduct.name}</div>
+                <div class="text-xs">
+                  <template if:true={venlinkProduct.formattedRiskTier}>
+                  {venlinkProduct.formattedRiskTier}
+                  </template>
+                  <template if:false={venlinkProduct.formattedRiskTier}>
+                    {venlinkProduct.riskTier}
+                  </template>
+                </div>
+              </div>
+              <div
+                data-id={venlinkProduct.id}
+                data-index={index}
+                onclick={handleRemoveServices}
+                class="cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-white"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </template>
+        </div>
+       </div>
+        <div class="border-t border-gray-300 my-5"></div>
+        
+        <!-- Products & Services Section End -->
+
+        <!-- Locations Section Start -->
+        <!-- Input for Locations -->
+       <div class="h-40">
+          <h1 class="text-x font-semibold mb-4" for="service-input">
+            Service Locations
+          </h1>
+        
+        <div class="">
+          <div class="grid gap-2">
+            <!-- <lightning-record-picker label="Type a Location" placeholder="Type a Location"
+                        object-api-name="Location__c" onchange={handleLocationId} class="customClass">
+                    </lightning-record-picker> -->
+            <c-reusable-lookup
+              class="location-input-lookup"
+              label="Type a Location"
+              selected-icon-name="standard:contact"
+              placeholder="Type a Location"
+              object-label="Location"
+              object-api-name="Location"
+              field-api-name="Name"
+              filter-clause={locationLookupfilterclause}
+              help-text="Please enter to add new location"
+              available-categories={selectedCategoriesList}
+              onvalueselected={handleLocationSelected}
+              autocomplete="new-password"
+              required
+            >
+            </c-reusable-lookup>
+            <!-- <p class="mt-2 text-sm text-gray-500">Press enter to add a new Location</p> -->
+          </div>
+        </div>
+        
+
+        <!-- Display added Locations -->
+        <div class="flex  gap-4 pb-3 max-h-2 overflow-x-auto whitespace-nowrap">
+          <template
+            for:each={vendorRequest.selectedLocations}
+            for:item="location"
+          >
+            <div
+              key={location.id}
+              class="flex items-center justify-center bg-teal-500 px-3 py-2 gap-2 rounded-lg"
+            >
+              <div class="text-sm font-medium text-white">{location.name}</div>
+              <div
+                data-id={location.id}
+                onclick={handleRemoveLocations}
+                class="cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-white"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </template>
+        </div>
+        <div class=""></div>
+      </div>
+    </div>
+    </div>
+      
+      <!-- Locations Section End -->
+      <div class="flex justify-between pt-4 border-t border-gray-400  px-4 py-4">
+        <button
+          class="text-gray-500 rounded-lg px-4 py-2 mr-2 border border-gray-900 hover:text-gray-900"
+          onclick={handlePrevious}
+        >
+          Previous
+        </button>
+        <button
+          class="text-white bg-gray-900 rounded-lg px-4 py-2 justify-self-end"
+          onclick={handleNext}
+        >
+          Next
+        </button>
+      </div>
+    </template>
+
+    <!-- Step 3 Template -->
+    <template if:true={isStep3}>
+      <div class="px-4 overflow-auto lg:h-74" style="height: 400px">
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <div class=""></div>
+        </div>
+        <!-- Questionnaire Title -->
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <h2 class="text-lg font-semibold mb-6">Questionnaire</h2>
+        </div>
+
+        <!-- Question 1 -->
+        <div
+          class="grid sm:grid-cols-1 items-center md:grid-cols-5 lg:grid-cols-5 gap-6 p-2"
+        >
+          <div class="lg:col-span-4">
+            <div class="flex items-center">
+              <h2 class="mb-2 text-sm">
+                <abbr class="slds-required" title="required">*</abbr>
+                1. Do you have any of the following documents - W9, pricing or deposit slip from this vendor?
+                <!-- Help Text -->
+                <lightning-helptext 
+                  content="Please upload agreed to pricing or any other document that you collected. Please note that the legal department will ensure the proper agreement gets executed during onboarding.">
+                </lightning-helptext>
+              </h2>
+            </div>
+          </div>
+          <div class="lg:col-span-1 ml-10">
+            <lightning-radio-group
+              name="hasW9PricingDepositSlip"
+              variant="label-hidden"
+              options={yesNoOptions}
+              value={vendorRequest.hasW9PricingDepositSlip}
+              type="radio"
+              onchange={handleInputChange}
+              class="horizontal-radio-group d-flex"
+              required="true"
+            >
+            </lightning-radio-group>
+          </div>
+        </div>
+        <!-- Upload Section -->
+        <template if:true={showQuestion1FileUpload}>
+          <div class="px-2">
+            <lightning-combobox
+              name="fileType"
+              label="Select Document Type"
+              value={selectedOnboardingFileType}
+              placeholder="Select File Type"
+              options={OnboardingFileTypeToUpload}
+              onchange={handleOnboardingFileTypeChange}
+            ></lightning-combobox>
+          <c-cust_upload-file-to-s3
+          base-path={basePathToUploadOnboardingFileType}
+          onuploaded={handleUploaded}
+        ></c-cust_upload-file-to-s3>
+        </div>
+        <div>
+          <div class="grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4 mb-4 mt-2 ">
+            <template for:each={getvendorRequestDocumentFOrQuestion1} for:item="doc" for:index="index">
+            <div  data-index={index}
+            key={doc.key} >
+          
+            <div
+              class=" border rounded-lg p-2 flex justify-between items-center shadow-sm"
+            >
+            <div class="flex items-start gap-4 overflow-hidden">
+              <div class="flex flex-col overflow-hidden" title={doc.fileName}>
+                <p class="text-base font-medium text-black truncate pb-2">{doc.fileName}</p>
+                <p class="text-sm text-gray-700 truncate">{doc.lastModifiedFormatted}</p>
+              </div>
+            </div>
+
+              <div class="flex gap-2">
+                 <div class="cursor-pointer" title="Preview" onclick={getDocumentURLToPriview1} data-key={doc.key}>
+                  <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+                    <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                  </svg>
+                </div>
+                <div class="cursor-pointer" title="Download">
+                <svg
+                        class="w-6 h-6 text-gray-800 dark:text-white "
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 16 18"
+                        onclick={handleFileDownload}
+                        data-key={doc.key}
+                      >
+                        <path
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M8 1v11m0 0 4-4m-4 4L4 8m11 4v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3"
+                        />
+                    </svg>
+                  </div>
+              <div
+                class="cursor-pointer"
+                onclick={handleDeleteDocument}
+                data-key={doc.key}
+                data-index={index}
+                title="Delete"
+              >
+                <svg
+                  class="w-6 h-6 text-gray-800 dark:text-white"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"
+                  />
+                </svg>
+              </div>
+            </div>
+            </div>
+        
+        </div>
+          </template>
+          </div>
+        </div>
+         
+        </template>
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <div class="border-t border-gray-300 my-3"></div>
+        </div>
+        <!-- Question 2 -->
+        <!-- <div
+          class="grid sm:grid-cols-1 items-center md:grid-cols-5 lg:grid-cols-5 gap-6 p-2"
+        >
+          <div class="lg:col-span-4">
+            <h2 class="mb-2 text-sm">
+              <abbr class="slds-required" title="required">*</abbr>
+              2. Does this vendor require a comprehensive due diligence
+              investigation?
+            </h2>
+          </div>
+          <div class="lg:col-span-1 ml-10">
+            <lightning-radio-group
+              name="answer2"
+              variant="label-hidden"
+              options={yesNoOptions}
+              value={vendorRequest.answer2}
+              type="radio"
+              onchange={handleInputChange}
+              class="horizontal-radio-group d-flex"
+              required="true"
+            >
+            </lightning-radio-group>
+          </div>
+        </div> -->
+        <!-- <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <div class="border-t border-gray-300 my-3"></div>
+        </div> -->
+        <!-- Question 3 -->
+        <div
+          class="grid sm:grid-cols-1 items-center md:grid-cols-5 lg:grid-cols-5 gap-6 p-2"
+        >
+          <div class="lg:col-span-4">
+            <h2 class="mb-2 text-sm">
+              <abbr class="slds-required" title="required">*</abbr>
+              2. Do you have an agreement that you want to upload?
+            </h2>
+          </div>
+          <div class="lg:col-span-1 ml-10">
+            <lightning-radio-group
+              name="hasAgreementOnFile"
+              variant="label-hidden"
+              options={yesNoOptions}
+              value={vendorRequest.hasAgreementOnFile}
+              type="radio"
+              onchange={handleInputChange}
+              class="horizontal-radio-group d-flex"
+              required="true"
+            >
+            </lightning-radio-group>
+          </div>
+        </div>
+        <template if:true={showQuestion3FileUpload}>
+          <div class="px-2">
+            <!-- <lightning-combobox
+              name="fileType"
+              label="Select Document Type"
+              value={selectedContractFileType}
+              placeholder="Select File Type"
+              options={ContractFileTypeToUpload}
+              onchange={handleContractFileTypeChange}
+            ></lightning-combobox> -->
+
+            <c-cust_upload-file-to-s3
+            base-path={basePathToUploadContractFile}
+            onuploaded={handleUploaded}
+          ></c-cust_upload-file-to-s3>
+       
+          </div>
+          
+          <div>
+            <div>
+            <template for:each={tempVendorRequestAgreementDocuments} for:item="doc1" for:index="index">
+              <div key={doc1}  class="grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4 mb-4 mt-2">
+            <template for:each={doc1.files} for:item="doc" for:index="index">
+            
+              <div
+              data-index={index}
+                key={doc.key}
+                
+                class="border rounded-lg p-2 flex justify-between items-center shadow-sm"
+                
+              >
+             <div class="flex items-start gap-4 overflow-hidden">
+              <div class="flex flex-col overflow-hidden" title={doc.fileName}>
+                <p class="text-base font-medium text-black truncate pb-2">{doc.fileName}</p>
+                <p class="text-sm text-gray-700 truncate">{doc.lastModifiedFormatted}</p>
+              </div>
+            </div>
+
+                <div class="flex gap-2">
+                  <div class="cursor-pointer" title="Preview" onclick={getDocumentURLToPriview1} data-key={doc.key}>
+                  <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+                    <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                  </svg>
+                </div>
+                  <div class="cursor-pointer" title="Download">
+                  <svg
+                          class="w-6 h-6 text-gray-800 dark:text-white "
+                          aria-hidden="true"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 16 18"
+                          onclick={handleFileDownload}
+                          data-key={doc.key}
+                        >
+                          <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 1v11m0 0 4-4m-4 4L4 8m11 4v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3"
+                          />
+                      </svg>
+                    </div>
+                <div
+                  class="cursor-pointer"
+                  onclick={handleDeleteDocument}
+                  data-key={doc.key}
+                  data-index={index}
+                  title="Delete"
+                >
+                  <svg
+                    class="w-6 h-6 text-gray-800 dark:text-white"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              </div>
+            </template>
+          </div>
+            </template>
+            </div>
+          </div>
+         
+        </template>
+        <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <div class="border-t border-gray-300 my-3"></div>
+        </div>
+        <!-- Question 4 -->
+        <!-- <div
+          class="grid sm:grid-cols-1 items-center md:grid-cols-5 lg:grid-cols-5 gap-6 p-2"
+        >
+          <div class="lg:col-span-4">
+            <h2 class="mb-2 text-sm">
+              <abbr class="slds-required" title="required">*</abbr>
+              4. Is it necessary for this vendor to provide a certificate of
+              insurance for verification?
+            </h2>
+          </div>
+
+          <div class="lg:col-span-1 ml-10">
+            <lightning-radio-group
+              name="answer4"
+              variant="label-hidden"
+              options={yesNoOptions}
+              value={vendorRequest.answer4}
+              type="radio"
+              onchange={handleInputChange}
+              class="horizontal-radio-group d-flex"
+              required="true"
+            >
+            </lightning-radio-group>
+          </div>
+        </div> -->
+        <!-- <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+          <div class="border-t border-gray-300 my-3"></div>
+        </div> -->
+
+        <!-- Last section -  Service Being Provided, Vendor Affiliated or Related?, Affiliated or Related Employees -->
+        <div
+          class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 pt-4 gap-3"
+        >
+          <!-- <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2 ">Service Being Provided</label>
+                    <input value={vendorRequest.serviceBeingProvided}
+                        class="w-full px-4 text-sm py-2 border border-gray-300 bg-gray-100 rounded-lg focus:outline-none focus:ring-indigo-200"
+                        onchange={handleInputChange} data-field="ServiceBeingProvided" name="serviceBeingProvided"
+                        type="text" placeholder="Service Being Provided" data-required="true"/>
+                        <lightning-input value={vendorRequest.serviceBeingProvided} label="Service Being Provided"
+                            onchange={handleInputChange} data-field="ServiceBeingProvided" name="serviceBeingProvided"
+                            type="text" placeholder="Service Being Provided"></lightning-input>
+
+                </div> -->
+          <div>
+            <!-- <div class="block text-gray-700 text-sm font-bold mb-2 text-sm">Vendor Affiliated or
+                        Related?
+                    </div>
+                    <select name="vendorAffiliatedOrRelated"
+                        class="w-full px-4 py-2 border text-sm border-gray-300 bg-gray-100 rounded-lg focus:outline-none focus:ring-indigo-200"
+                        onchange={handleInputChange} data-field="Affiliated">
+                        <template for:each={affiliatedList} for:item="option">
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        </template>
+                    </select> -->
+            <div class="lg:col-span-4">
+            <h2 class="mb-2 text-sm">
+              <abbr class="slds-required" title="required">*</abbr>
+              Is the vendor an affiliate or related to an employee?
+            </h2>
+          </div>
+            <lightning-combobox
+              name="vendorAffiliatedOrRelated"
+              variant="label-hidden"
+              value={vendorRequest.vendorAffiliatedOrRelated}
+              data-field="Affiliated"
+              options={affiliatedList}
+              dropdown-alignment="auto"
+              onchange={handleInputChange}
+              required="true"
+            ></lightning-combobox>
+          </div>
+          <div></div>
+        </div>
+        <template if:true={showAffiliatedTextarea}>
+          <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 pt-4">
+            <div>
+              <!-- <label class="block text-gray-700 text-sm font-bold mb-2">Affiliated or Related Employees</label> -->
+              <lightning-textarea
+                label="Please list affiliate or related employees"
+                onchange={handleInputChange}
+                data-field="RelatedEmployees"
+                name="affiliateOrRelatedEmployees"
+                maxlength="255"
+                type="text"
+                placeholder="Please list affiliate or related employees"
+                value={vendorRequest.affiliateOrRelatedEmployees}
+                required="true"
+                autocomplete="new-password"
+              ></lightning-textarea>
+            </div>
+          </div>
+        </template>
+        <!-- <div class="px-4">
+                <div>
+                    <div class="text-sm font-medium pt-4 pb-2 text-gray-900 px-2">Upload the onboarding
+                        files
+                    </div>
+                </div>
+                <div class="border border-gray-400 rounded-lg overflow-hiddenn">
+                    <div class=" flex ">
+                        <div class=" rounded-l-lg bg-blue-900 p-4 cursor-pointer" onclick={openFile3}>
+                            <p class="text-white text-sm font-medium rounded-lg cursor-pointer">Choose File</p>
+                        </div>
+                        <div class="items-center p-4" if:true={files.length}>
+                            <p class="text-sm rounded-lg text-gray-900">{files.length}</p>
+                        </div>
+                        <div class=" items-center p-4">
+                            <p class="text-sm rounded-lg text-gray-900" if:false={files.length}>No file chosen</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs font-normal text-gray-500">PDF, PNG, JPG or GIF (MAX.
+                        800x400px).
+                    </p>
+                </div>
+
+                <input type="file" class="hidden-file-input hidden file3" multiple onchange={handleFileChange3} />
+                <template for:each={files} for:item="file" for:index="index">
+                    <div class="flex justify-between" key={file.name}>
+                        <div class="flex mt-4 gap-2">
+                            <div class="relative h-36 w-20 overflow-hidden rounded-lg flex justify-center">
+                                <img src={file.preview} alt={file.name} class="object-cover h-full w-full ">
+                                <div class=" absolute inset-y-0 top-0   h-11 w-11 flex items-center  rounded-full ">
+                                    <div class="">
+                                        <svg class="w-12 h-12 mb-8 text-white rounded-full bg-black bg-opacity-50 backdrop-blur-md text-sm font-normal"
+                                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-width="2"
+                                                d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z" />
+                                            <path stroke="currentColor" stroke-width="2"
+                                                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-2">
+                                <div class="text-sm">{file.name}</div>
+                                <div class="text-xs text-gray-500">{file.size}kb</div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <svg class="w-6 h-6 text-gray-800 dark:text-white" onclick={deleteFile} aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </template>
+            </div> -->
+      </div>
+      <div class="flex justify-between pt-4 border-t border-gray-400  px-4 py-4 ">
+        <button
+
+          class="justify-between text-gray-500 rounded-lg px-4 py-2 mr-2 border border-gray-900 hover:text-gray-900"
+
+          id="previous-btn"
+          type="button"
+          onclick={handlePrevious}
+        >
+          Previous
+        </button>
+        <div class="flex justify-end space-x-4">
+          <button
+            class="px-4 py-2 border border-teal-500 text-teal-500 rounded-lg hover:text-teal-700"
+            onclick={handleModalClose}
+          >
+            Cancel
+          </button>
+          <button
+            class="px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-900"
+            onclick={handleSaveVendorRequest}
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </template>
+  </div>
+  <template if:true={openDocumentPreviewModal}>
+    <div
+      class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-5xl h-full bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden" style="height: 550px;">
+
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center px-4 py-3 border-b bg-gray-100">
+          <h2 class="text-xl font-semibold text-gray-800">Document Preview</h2>
+          <button
+            class="text-gray-500 hover:text-red-600 transition"
+            onclick={handleCloseDocumentPreview}
+            aria-label="Close preview"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Iframe Body -->
+        <div class="flex flex-grow justify-center items-center">
+          <iframe
+            src={documentPreviewUrl}
+            class="w-full h-full"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+</template>
+</template>

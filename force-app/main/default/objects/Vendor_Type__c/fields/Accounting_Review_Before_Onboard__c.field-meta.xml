@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accounting_Review_Before_Onboard__c</fullName>
+    <inlineHelpText>Will your accounting team be conducting a final review of all vendor account information before onboarding is marked complete?</inlineHelpText>
+    <label>Accounting review before onboard?</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Yes_No</valueSetName>
+    </valueSet>
+</CustomField>

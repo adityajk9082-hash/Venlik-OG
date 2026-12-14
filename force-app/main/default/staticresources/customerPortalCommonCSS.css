@@ -1,0 +1,19 @@
+
+/* Specific styling for vendor detail within support vendor view */
+c-support_vendor-view .vendor-detail {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+c-support_vendor-view .vendor-detail * {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Fallback for general vendor detail styling */
+.vendor-detail-poppins {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.vendor-detail-poppins * {
+  font-family: 'Poppins', sans-serif !important;
+}
+

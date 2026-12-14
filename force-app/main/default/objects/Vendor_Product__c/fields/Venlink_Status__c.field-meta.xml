@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venlink_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+    Account__r.Overall_Account_Compliance__c,
+     &apos;Compliant&apos;, IMAGE($Label.Account_Status_Compliant_Logo, &apos;Compliant&apos;,30, 30),
+    &apos;Non-Compliant – Onboarding in Progress&apos;, IMAGE($Label.ACCOUNT_STATUS_NON_COMPLIENT_ONBOARDING_IN_PROGRESS_LOGO,&apos;Non-Compliant – Onboarding in Progress&apos;, 30, 30),
+    IMAGE($Label.ACCOUNT_STATUS_NON_COMPLIENT_LOGO,&apos;&apos;,30,30 )
+)</formula>
+    <label>Venlink Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Insured_Status__c</fullName>
+    <inlineHelpText>As an authorized company representative, do you acknowledge that your company will be required to name the hiring Company as an “additional insured” to its General Liability, Auto Liability, Asbestos Liability, and Cyber Liability policies, if applicable?</inlineHelpText>
+    <label>Additional Insured Status?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Yes_No</valueSetName>
+    </valueSet>
+</CustomField>
