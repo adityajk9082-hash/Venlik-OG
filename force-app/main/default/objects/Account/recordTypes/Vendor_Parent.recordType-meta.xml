@@ -77,6 +77,41 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Account_Type__c</picklist>
+        <values>
+            <fullName>Contractor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Supplier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Answer_1__c</picklist>
         <values>
             <fullName>No</fullName>
@@ -178,6 +213,29 @@
         </values>
         <values>
             <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Compliance_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -403,6 +461,64 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>LLC_Classification__c</picklist>
+        <values>
+            <fullName>C Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disregarded Entity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multi Member LLC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partnership</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>S Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Single Member LLC</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Non_Compliant_Reason__c</picklist>
+        <values>
+            <fullName>Expired Documents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Documents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Documents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Overall_Account_Compliance__c</picklist>
         <values>
             <fullName>Canceled</fullName>
@@ -495,6 +611,49 @@
         </values>
         <values>
             <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Term__c</picklist>
+        <values>
+            <fullName>100%25 Advance Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100%25 Against Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>As Per Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash on Delivery %28COD%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 15 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 30 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 45 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 60 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 90 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -602,6 +761,76 @@
         </values>
         <values>
             <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tax_Classification__c</picklist>
+        <values>
+            <fullName>Government Entity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Limited Liability Partnership %28LLP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Profit Organization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partnership Firm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private Limited Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Limited Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sole Proprietorship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trust</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tax_ID_Type__c</picklist>
+        <values>
+            <fullName>CIN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GSTIN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Udyam Registration Number</fullName>
             <default>false</default>
         </values>
     </picklistValues>
