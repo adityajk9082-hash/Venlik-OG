@@ -1,0 +1,69 @@
+
+name: Salesforce CI/CD
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  salesforce-deployment:
+    name: Salesforce Deployment
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get the latest GitHub code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Salesforce CLI
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli
+          sf version
+
+      # Step 3: Authenticate with MainOrg
+      - name: Authenticate Salesforce
+        env:
+          SF_SFDX_AUTH_URL: ${{ secrets.SF_SFDX_AUTH_URL }}
+        run: |
+          if [ -z "$SF_SFDX_AUTH_URL" ]; then
+            echo "Salesforce authentication secret is missing."
+            exit 1
+          fi
+
+          printf '%s' "$SF_SFDX_AUTH_URL" > "$RUNNER_TEMP/auth-url.txt"
+
+          sf org login sfdx-url \
+            --sfdx-url-file "$RUNNER_TEMP/auth-url.txt" \
+            --alias MainOrg \
+            --set-default
+
+          rm -f "$RUNNER_TEMP/auth-url.txt"
+
+      # Step 4: Validate when PR is created or updated
+      - name: Validate Salesforce Deployment
+        if: github.event_name == 'pull_request'
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org MainOrg \
+            --dry-run \
+            --test-level RunLocalTests \
+            --wait 60
+
+      # Step 5: Deploy automatically after merging into main
+      - name: Deploy to Salesforce MainOrg
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org MainOrg \
+            --test-level RunLocalTests \
+            --wait 60
