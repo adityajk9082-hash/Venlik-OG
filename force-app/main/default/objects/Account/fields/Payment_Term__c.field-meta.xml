@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Term__c</fullName>
+    <label>Payment Term</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>100% Against Payment</fullName>
+                <default>false</default>
+                <label>100% Against Payment</label>
+            </value>
+            <value>
+                <fullName>100% Advance Payment</fullName>
+                <default>false</default>
+                <label>100% Advance Payment</label>
+            </value>
+            <value>
+                <fullName>Cash on Delivery (COD)</fullName>
+                <default>false</default>
+                <label>Cash on Delivery (COD)</label>
+            </value>
+            <value>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+                <label>Net 15 Days</label>
+            </value>
+            <value>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+                <label>Net 30 Days</label>
+            </value>
+            <value>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+                <label>Net 45 Days</label>
+            </value>
+            <value>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+                <label>Net 60 Days</label>
+            </value>
+            <value>
+                <fullName>Net 90 Days</fullName>
+                <default>false</default>
+                <label>Net 90 Days</label>
+            </value>
+            <value>
+                <fullName>As Per Agreement</fullName>
+                <default>false</default>
+                <label>As Per Agreement</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
