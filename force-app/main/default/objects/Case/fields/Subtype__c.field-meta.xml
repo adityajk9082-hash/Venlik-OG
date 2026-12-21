@@ -8,7 +8,7 @@
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
-        <controllingField>Type</controllingField>
+        <!-- <controllingField>Type</controllingField> -->
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
@@ -340,7 +340,7 @@
                 <label>Primary Insurance Agent</label>
             </value>
         </valueSetDefinition>
-        <valueSettings>
+        <!-- <valueSettings>
             <controllingFieldValue>Technical Support</controllingFieldValue>
             <controllingFieldValue>Sales Inquiries</controllingFieldValue>
             <controllingFieldValue>Customer Support</controllingFieldValue>
@@ -601,6 +601,6 @@
         <valueSettings>
             <controllingFieldValue>Health and Safety</controllingFieldValue>
             <valueName>Fatalities</valueName>
-        </valueSettings>
+        </valueSettings> -->
     </valueSet>
 </CustomField>
