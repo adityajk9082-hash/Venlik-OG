@@ -70,10 +70,10 @@
             <fullName>Expired</fullName>
             <default>false</default>
         </values>
-        <values>
+        <!-- <values>
             <fullName>Inactive</fullName>
             <default>false</default>
-        </values>
+        </values> -->
         <values>
             <fullName>Sent for Signature</fullName>
             <default>false</default>
