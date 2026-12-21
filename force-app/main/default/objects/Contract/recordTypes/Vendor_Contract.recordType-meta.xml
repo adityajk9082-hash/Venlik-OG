@@ -73,10 +73,10 @@
             <fullName>In Approval Process</fullName>
             <default>false</default>
         </values>
-        <values>
+        <!-- <values>
             <fullName>Inactive</fullName>
             <default>false</default>
-        </values>
+        </values> -->
         <values>
             <fullName>Management Signature</fullName>
             <default>false</default>
