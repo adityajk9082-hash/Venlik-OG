@@ -344,7 +344,7 @@
             <controllingFieldValue>Technical Support</controllingFieldValue>
             <controllingFieldValue>Sales Inquiries</controllingFieldValue>
             <controllingFieldValue>Customer Support</controllingFieldValue>
-            <controllingFieldValue>Vendor  Support</controllingFieldValue>
+            <controllingFieldValue>Vendor Support</controllingFieldValue>
             <valueName>General Inquiry</valueName>
         </valueSettings>
         <valueSettings>
@@ -572,22 +572,22 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Customer Support</controllingFieldValue>
-            <controllingFieldValue>Vendor  Support</controllingFieldValue>
+            <controllingFieldValue>Vendor Support</controllingFieldValue>
             <valueName>Technial Support</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Customer Support</controllingFieldValue>
-            <controllingFieldValue>Vendor  Support</controllingFieldValue>
+            <controllingFieldValue>Vendor Support</controllingFieldValue>
             <valueName>Product Bug Notification</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Customer Support</controllingFieldValue>
-            <controllingFieldValue>Vendor  Support</controllingFieldValue>
+            <controllingFieldValue>Vendor Support</controllingFieldValue>
             <valueName>Training Request</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Customer Support</controllingFieldValue>
-            <controllingFieldValue>Vendor  Support</controllingFieldValue>
+            <controllingFieldValue>Vendor Support</controllingFieldValue>
             <valueName>Feature Request</valueName>
         </valueSettings>
         <valueSettings>
